@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: none;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0a1f;
+  color: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #1a1235;
+}
+
+.menu button,
+.acoes button {
+  background: #7c3aed;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.acoes input {
+  padding: 6px;
+  background: #0f0a1f;
+  border: 1px solid #333;
+  color: white;
+  margin-right: 5px;
+}
+
+main {
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+/* CONTAINER */
+.container-tabela {
+  background: #1a1235;
+  padding: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #7c3aed;
+  padding: 10px;
+  text-align: left;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+}
+
+tr:hover {
+  background: #2a1f5a;
+}
+
+td img {
+  width: 50px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-form {
+  background: #1a1235;
+  padding: 15px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input, textarea {
+  padding: 8px;
+  border: none;
+  background: #0f0a1f;
+  color: white;
+}
+
+.botoes {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-salvar {
+  background: #7c3aed;
+  color: white;
+}
+
+.btn-excluir {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-fechar {
+  background: #dc2626;
+  color: white;
+}
+
+button {
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.oculto {
+  display: none;
+}

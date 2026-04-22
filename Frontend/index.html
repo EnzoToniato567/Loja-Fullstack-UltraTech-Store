@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja UltraTech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Loja UltraTech</h1>
+
+  <div class="menu">
+    <button onclick="trocarTela('produto')">Produtos</button>
+    <button onclick="trocarTela('categoria')">Categorias</button>
+    <button onclick="trocarTela('marca')">Marcas</button>
+  </div>
+
+  <div class="acoes">
+    <input type="text" placeholder="Buscar..." disabled>
+    <button onclick="abrirCadastro()">+ Novo</button>
+  </div>
+</nav>
+
+<main>
+  <h2 id="tituloTela">Produtos</h2>
+
+  <div class="container-tabela">
+    <table id="tabela">
+      <thead>
+        <tr id="cabecalho"></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<section id="cadastro" class="modal oculto">
+  <form id="formCad" class="card-form">
+    <h2 id="tituloModal">Novo Produto</h2>
+
+    <input type="text" id="nome" placeholder="Nome" required>
+    <input type="text" id="tipo" placeholder="Tipo">
+    <input type="text" id="urlImagem" placeholder="URL da imagem">
+    <textarea id="descricao" placeholder="Descrição"></textarea>
+
+    <div class="botoes">
+      <button type="submit" class="btn-salvar">Salvar</button>
+      <button type="button" class="btn-fechar" onclick="fecharCadastro()">Cancelar</button>
+    </div>
+  </form>
+</section>
+
+<section id="detalhes" class="modal oculto">
+  <div class="card-form">
+    <h2 id="tituloProduto"></h2>
+
+    <img id="imgProduto">
+
+    <input id="nomeEdit">
+    <input id="tipoEdit">
+    <input id="imgEdit">
+    <textarea id="descricaoEdit"></textarea>
+
+    <div class="botoes">
+      <button class="btn-salvar" onclick="salvarEdicao()">Salvar</button>
+      <button class="btn-excluir" onclick="excluirProduto()">Excluir</button>
+      <button class="btn-fechar" onclick="fecharDetalhes()">Fechar</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
