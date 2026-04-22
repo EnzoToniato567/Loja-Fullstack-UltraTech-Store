@@ -1,4 +1,4 @@
-const baseUrl = 'https://SEU-BACKEND-AQUI.vercel.app';
+const baseUrl = 'http://localhost:3000';
 
 let telaAtual = 'produto';
 let lista = [];
@@ -54,7 +54,8 @@ function listar(){
     if(telaAtual === 'produto'){
         thead.innerHTML = `
             <th>Nome</th>
-            <th>Tipo</th>
+            <th>Categoria</th>
+            <th>Marca</th>
             <th>Imagem</th>
         `;
 
@@ -63,8 +64,9 @@ function listar(){
 
             tr.innerHTML = `
                 <td>${item.nome}</td>
-                <td>${item.tipo || ''}</td>
-                <td><img src="${item.img}"></td>
+                <td>${item.categoria?.nome || ''}</td>
+                <td>${item.marca?.nome || ''}</td>
+                <td><img src="${item.img || 'https://via.placeholder.com/50'}" width="50"></td>
             `;
 
             tr.onclick = () => abrir(item);
@@ -84,15 +86,39 @@ function listar(){
     }
 }
 
+async function carregarOpcoes(){
+    const categorias = await fetch(baseUrl + '/categoria/listar').then(r => r.json());
+    const marcas = await fetch(baseUrl + '/marca/listar').then(r => r.json());
+
+    const selectCategoria = document.getElementById('categoria');
+    const selectMarca = document.getElementById('marca');
+
+    selectCategoria.innerHTML = '';
+    selectMarca.innerHTML = '';
+
+    categorias.forEach(c =>{
+        selectCategoria.innerHTML += `<option value="${c.id}">${c.nome}</option>`;
+    });
+
+    marcas.forEach(m =>{
+        selectMarca.innerHTML += `<option value="${m.id}">${m.nome}</option>`;
+    });
+}
+
 function abrir(item){
     itemAtual = item;
 
     document.getElementById('tituloProduto').innerText = item.nome;
     document.getElementById('nomeEdit').value = item.nome;
 
-    if(telaAtual === 'produto'){
-        document.getElementById('imgProduto').src = item.img;
-        document.getElementById('tipoEdit').value = item.tipo;
+    const imgEdit = document.getElementById('imgEdit');
+
+        if(imgEdit){
+            imgEdit.addEventListener("input", () => {
+            const img = document.getElementById('imgProduto');
+            img.src = imgEdit.value || 'https://via.placeholder.com/150';
+        });
+    }
         document.getElementById('imgEdit').value = item.img;
         document.getElementById('descricaoEdit').value = item.descricao;
 
@@ -106,7 +132,10 @@ function abrir(item){
 
 function mostrarCamposProduto(mostrar){
     document.getElementById('imgProduto').style.display = mostrar ? 'block' : 'none';
-    document.getElementById('tipoEdit').style.display = mostrar ? 'block' : 'none';
+
+    const tipo = document.getElementById('tipoEdit');
+    if(tipo) tipo.style.display = 'none';
+
     document.getElementById('imgEdit').style.display = mostrar ? 'block' : 'none';
     document.getElementById('descricaoEdit').style.display = mostrar ? 'block' : 'none';
 }
@@ -117,7 +146,6 @@ function salvarEdicao(){
     if(telaAtual === 'produto'){
         atualizado = {
             nome: nomeEdit.value,
-            tipo: tipoEdit.value,
             img: imgEdit.value,
             descricao: descricaoEdit.value
         };
@@ -158,9 +186,10 @@ document.getElementById('formCad').addEventListener('submit', function(e){
     if(telaAtual === 'produto'){
         novo = {
             nome: nome.value,
-            tipo: tipo.value,
             img: urlImagem.value,
-            descricao: descricao.value
+            descricao: descricao.value,
+            categoriaId: Number(categoria.value), 
+            marcaId: Number(marca.value)          
         };
     } else {
         novo = { nome: nome.value };
@@ -180,6 +209,10 @@ document.getElementById('formCad').addEventListener('submit', function(e){
 
 function abrirCadastro(){
     cadastro.classList.remove('oculto');
+
+    if(telaAtual === 'produto'){
+        carregarOpcoes(); 
+    }
 }
 
 function fecharCadastro(){
