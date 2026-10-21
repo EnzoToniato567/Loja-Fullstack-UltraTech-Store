@@ -12,10 +12,8 @@ model Produto {
   descricao   String?
   preco       Float
   imagemUrl   String
-
   categoriaId Int
   marcaId     Int
-
   categoria   Categoria @relation(fields: [categoriaId], references: [id])
   marca       Marca     @relation(fields: [marcaId], references: [id])
 }

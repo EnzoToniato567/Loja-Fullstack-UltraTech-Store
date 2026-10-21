@@ -1,7 +1,7 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
-    box-sizing: none;
+    box-sizing: border-box;
 }
 
 body {
@@ -17,6 +17,8 @@ body {
   align-items: center;
   padding: 15px;
   background: #1a1235;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .menu button,
@@ -49,6 +51,7 @@ h2 {
 .container-tabela {
   background: #1a1235;
   padding: 15px;
+  overflow-x: auto;
 }
 
 table {
@@ -87,17 +90,31 @@ td img {
 .card-form {
   background: #1a1235;
   padding: 15px;
-  width: 300px;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-input, textarea {
+input, textarea, select {
   padding: 8px;
   border: none;
   background: #0f0a1f;
   color: white;
+}
+
+#camposProdutoCadastro, #camposProdutoEdicao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#imgProduto {
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
 }
 
 .botoes {

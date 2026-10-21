@@ -16,8 +16,8 @@ app.use("/categoria", categoriaRoutes);
 app.use("/produto", produtoRoutes);
 app.use("/marca", marcaRoutes)
 
-const porta = process.env.PORT_APP || 3000;
+const porta = process.env.PORT || 3000;
 
 app.listen(porta, () => {
-    console.log(`Online na porta ${porta}`);
+    console.log(`Online em http://localhost:${porta}`);
 });

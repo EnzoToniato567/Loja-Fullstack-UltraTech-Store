@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loja UltraTech</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,7 +18,7 @@
   </div>
 
   <div class="acoes">
-    <input type="text" placeholder="Buscar..." disabled>
+    <input type="search" id="busca" placeholder="Buscar..." aria-label="Buscar por nome">
     <button onclick="abrirCadastro()">+ Novo</button>
   </div>
 </nav>
@@ -40,10 +41,13 @@
     <h2 id="tituloModal">Novo Produto</h2>
 
     <input type="text" id="nome" placeholder="Nome" required>
-    <select id="categoria"></select>
-    <select id="marca"></select>
-    <input type="text" id="urlImagem" placeholder="URL da imagem">
-    <textarea id="descricao" placeholder="Descrição"></textarea>
+    <div id="camposProdutoCadastro">
+      <input type="number" id="preco" min="0" step="0.01" placeholder="Preço">
+      <select id="categoria" aria-label="Categoria"></select>
+      <select id="marca" aria-label="Marca"></select>
+      <input type="url" id="urlImagem" placeholder="URL da imagem">
+      <textarea id="descricao" placeholder="Descrição"></textarea>
+    </div>
 
     <div class="botoes">
       <button type="submit" class="btn-salvar">Salvar</button>
@@ -55,10 +59,15 @@
 <section id="detalhes" class="modal oculto">
   <div class="card-form">
     <h2 id="tituloProduto"></h2>
-    <img id="imgProduto">
-    <input id="nomeEdit">
-    <input id="imgEdit">
-    <textarea id="descricaoEdit"></textarea>
+    <img id="imgProduto" alt="Imagem do produto">
+    <input id="nomeEdit" placeholder="Nome">
+    <div id="camposProdutoEdicao">
+      <input type="number" id="precoEdit" min="0" step="0.01" placeholder="Preço">
+      <select id="categoriaEdit" aria-label="Categoria"></select>
+      <select id="marcaEdit" aria-label="Marca"></select>
+      <input type="url" id="imgEdit" placeholder="URL da imagem">
+      <textarea id="descricaoEdit" placeholder="Descrição"></textarea>
+    </div>
 
     <div class="botoes">
       <button class="btn-salvar" onclick="salvarEdicao()">Salvar</button>
